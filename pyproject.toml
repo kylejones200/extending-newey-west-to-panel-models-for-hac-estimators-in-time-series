@@ -10,6 +10,7 @@ dependencies = [
     "linearmodels>=6.0",
     "matplotlib>=3.10.9",
     "pandas>=2.3.3",
+    "pyarrow>=18.0",
     "statsmodels>=0.14.6",
 ]
 
