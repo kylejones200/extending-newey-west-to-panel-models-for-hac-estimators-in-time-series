@@ -5,7 +5,6 @@ import logging
 import matplotlib.pyplot as plt
 import pandas as pd
 import statsmodels.api as sm
-from data_io import read_csv
 from linearmodels.panel import PanelOLS
 
 
@@ -16,9 +15,13 @@ def main():
         format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     )
 
-    # Load the dataset
-    file_path = "north_dakota_production.csv"
-    data = read_csv(file_path)
+    # Load the dataset: North Dakota well-month sample
+    # (kylejones200/datasets, oil-gas/nd-production-well-sample)
+    file_path = (
+        "https://raw.githubusercontent.com/kylejones200/datasets/main/"
+        "oil-gas/nd-production-well-sample/nd_well_sample.parquet"
+    )
+    data = pd.read_parquet(file_path)
     # Convert ReportDate to datetime format
     data["ReportDate"] = pd.to_datetime(data["ReportDate"])
     # Set panel index (API_WELLNO as individual, ReportDate as time)
